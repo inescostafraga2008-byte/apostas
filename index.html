@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Jogo de adivinhar com créditos, pistas e histórico.">
+  <title>O Número Secreto — Desafio</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="masthead">
+      <p class="kicker">DESAFIO DE APOSTAS</p>
+      <h1>O Número <em>Secreto</em></h1>
+      <p class="intro">Escolhe a tua aposta e descobre o número de 1 a 10.</p>
+    </header>
+
+  
+    <section class="wallet">
+      <div class="wallet-head">
+        <div><p class="kicker">CARTEIRA DE JOGO</p><h2>Saldo disponível</h2></div>
+        <div class="balance"><strong id="balance">100</strong><span>créditos</span></div>
+      </div>
+      <div class="recharge-title"><span>CARREGAR CRÉDITOS</span><span>NOTAS</span></div>
+      <div class="note-grid">
+        <button type="button" class="note-button" data-amount="20" aria-label="Carregar 20 créditos">
+          <img src="nota2o.jpg" alt="Nota de 20 créditos"><span>+20 créditos</span>
+        </button>
+        <button type="button" class="note-button" data-amount="50" aria-label="Carregar 50 créditos">
+          <img src="nota50.png" alt="Nota de 50 créditos"><span>+50 créditos</span>
+        </button>
+        <button type="button" class="note-button" data-amount="100" aria-label="Carregar 100 créditos">
+          <img src="nota100.jpg" alt="Nota de 100 créditos"><span>+100 créditos</span>
+        </button>
+      </div>
+      <p id="walletMessage" class="wallet-message" aria-live="polite">Seleciona uma nota para adicionar créditos fictícios.</p>
+    </section>
+
+    <section class="stats" aria-label="Estatísticas">
+      <article class="stat"><span>PONTOS</span><strong id="score">0</strong><small>ganhos nesta partida</small></article>
+      <article class="stat"><span>TENTATIVAS</span><strong id="attempts">0</strong><small>nesta partida</small></article>
+      <article class="stat"><span>RECORDE</span><strong id="bestScore">0</strong><small>pontos</small></article>
+    </section>
+
+    <section class="play-card" id="playCard">
+      <div class="card-topline"><span class="round-tag">PARTIDA</span><span class="secret-tag">NÚMERO OCULTO · 1—10</span></div>
+      <form id="gameForm" novalidate>
+        <div class="field">
+          <label for="playerName">Nome do jogador</label>
+          <input id="playerName" name="playerName" type="text" maxlength="30" autocomplete="name" placeholder="O teu nome" required>
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="guess">A tua tentativa</label>
+            <input id="guess" name="guess" type="number" min="1" max="10" step="1" inputmode="numeric" placeholder="1 a 10" required>
+          </div>
+          <div class="field">
+            <label for="betAmount">Aposta</label>
+            <input id="betAmount" name="betAmount" type="number" min="1" step="1" inputmode="numeric" placeholder="Créditos" required>
+            <small class="field-note">Máximo: saldo disponível.</small>
+          </div>
+        </div>
+        <label class="toggle-row" for="useHints">
+          <span class="toggle-copy"><strong>Jogar com pistas</strong><small>Recebes uma pista de maior/menor. O ganho é reduzido em 10%.</small></span>
+          <input id="useHints" name="useHints" type="checkbox">
+          <span class="toggle-ui" aria-hidden="true"></span>
+        </label>
+        <button id="guessButton" type="submit">FAZER APOSTA <span aria-hidden="true">↗</span></button>
+      </form>
+      <p id="message" class="message" role="status" aria-live="polite">Introduz o teu nome, número e aposta.</p>
+      <p id="hintMessage" class="hint" aria-live="polite"></p>
+    </section>
+
+    <section class="history-card">
+      <div class="section-head"><div><p class="kicker">REGISTO DE JOGO</p><h2>Histórico</h2></div><span class="history-count" id="historyCount">0 registos</span></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>#</th><th>TENTATIVA</th><th>APOSTA</th><th>RESULTADO</th><th>SALDO</th></tr></thead>
+          <tbody id="historyBody"><tr><td colspan="5" class="empty">As tuas apostas vão aparecer aqui.</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="cheque" class="cheque hidden" aria-live="polite">
+      <div class="cheque-top"><span>CASA DO NÚMERO</span><span>RECIBO DE JOGO</span></div>
+      <p class="kicker">CHEQUE DE VITÓRIA</p>
+      <h2>Parabéns, <span id="winnerName"></span>!</h2>
+      <p>Concluíste a partida e descobriste o número secreto.</p>
+      <div class="cheque-amount"><small>SALDO FINAL DE JOGO</small><strong id="finalBalance">0</strong><span>créditos</span></div>
+      <div class="cheque-details"><span>Tentativas <b id="finalAttempts">0</b></span><span>Pontos ganhos <b id="finalScore">0</b></span></div>
+    </section>
+
+    <div class="actions"><button type="button" id="newGameButton" class="text-button">↻ Nova partida</button><button type="button" id="resetRecordButton" class="text-button">Limpar recorde</button></div>
+  </main>
+</body>
+</html>
